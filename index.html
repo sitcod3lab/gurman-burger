@@ -288,7 +288,7 @@
     </script>
   </head>
   <body>
-    <a class="skip" href="#meni" data-i18n="skip">Прескокни до менито</a>
+    <a class="skip" href="#main" data-i18n="skip">Прескокни до менито</a>
     <div id="progress" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
 
@@ -348,7 +348,7 @@
       <a class="btn btn-fire" href="tel:+38976355403" data-phone data-i18n="callTop" style="margin-top:14px">Повикај 076 355 403</a>
     </div>
 
-    <main>
+    <main id="main">
       <!-- ============ HERO ============ -->
       <section class="hero" id="pocetna">
         <div class="grate" aria-hidden="true"></div>
@@ -367,11 +367,12 @@
               <div class="hfact"><b data-i18n="hero.f1v">09–21ч</b><span data-i18n="hero.f1l">секој ден</span></div>
               <div class="hfact"><b data-i18n="hero.f2v">20</b><span data-i18n="hero.f2l">ставки во менито</span></div>
               <div class="hfact"><b data-i18n="hero.f3v">15г</b><span data-i18n="hero.f3l">Московска, Скопје</span></div>
+              <div class="hfact"><b><span data-i18n="hero.f4v">076 355</span> <span class="accent-num" data-i18n="hero.f4u">403</span></b><span data-i18n="hero.f4l">повикај</span></div>
             </div>
           </div>
           <div class="stage rv" style="--d: 0.16s">
             <div class="stage-glow" aria-hidden="true"></div>
-            <img id="heroPhoto" src="assets/images/hero-gurman-burger.jpg" alt="Гурман Бургер — плескавица, помфрит и бургер лепче" />
+            <img id="heroPhoto" src="assets/images/hero-gurman-burger.jpg" alt="Гурман Бургер — плескавица, помфрит и бургер лепче" width="1400" height="788" fetchpriority="high" />
             <svg class="sticker" viewBox="0 0 132 132" aria-hidden="true">
               <defs><path id="stC" d="M66 12a54 54 0 1 1 0 108 54 54 0 1 1 0-108" /></defs>
               <circle class="core" cx="66" cy="66" r="30" />
@@ -425,16 +426,30 @@
         </div>
       </section>
 
+
+      <!-- ============ PICKS ============ -->
+      <section id="izборот" aria-label="Избор">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <p class="sec-no" data-i18n="picks.no">02 · Изборот</p>
+            <h2 class="big" data-i18n="picks.title">Избери го своето.</h2>
+            <p class="sec-sub" data-i18n="picks.text">Четири омилени — со вистински фотографии и цени.</p>
+          </div>
+          <div class="pick-grid" id="picks-grid"></div>
+          <p class="photo-credit" data-i18n="photo.credit">Фотографиите се од официјалното Wolt/Facebook огласување на Гурман Бургер. Мени и цени се преземени од нивната Facebook страница, проверени на 17.12.2026.</p>
+        </div>
+      </section>
+
       <!-- ============ ABOUT ============ -->
       <section id="za-nas">
         <div class="wrap">
           <div class="sec-head rv">
-            <p class="sec-no" data-i18n="about.no">02 · Куќата</p>
+            <p class="sec-no" data-i18n="about.no">03 · Куќата</p>
             <h2 class="big" data-i18n="about.title">Именуван по куќата.</h2>
           </div>
           <div class="about-grid">
             <div class="emblem-card rv">
-              <img src="assets/images/burger-chicken.jpg" alt="Гурман Бургер — цела порција" loading="lazy" />
+              <img src="assets/images/burger-chicken.jpg" alt="Гурман Бургер — цела порција" width="1024" height="577" loading="lazy" />
               <p class="serifq" data-i18n="about.quote">„Најдобриот Бургер во Скопје“</p>
               <div class="hours">
                 <div><span data-i18n="about.hoursLabel">Работно време</span><b data-i18n="contact.hoursV">09:00–21:00 секој ден</b></div>
@@ -459,7 +474,7 @@
       <section id="pomosh">
         <div class="wrap">
           <div class="sec-head rv">
-            <p class="sec-no" data-i18n="faq.no">03 · Помош</p>
+            <p class="sec-no" data-i18n="faq.no">04 · Помош</p>
             <h2 class="big" data-i18n="faq.title">Прашања од шетачи.</h2>
             <p class="sec-sub" data-i18n="faq.text">Брзи одговори за менито, цените и локацијата — 11 кратки одговори.</p>
           </div>
@@ -471,7 +486,7 @@
       <section id="kontakt">
         <div class="wrap">
           <div class="sec-head rv">
-            <p class="sec-no" data-i18n="contact.no">04 · Контакт</p>
+            <p class="sec-no" data-i18n="contact.no">05 · Контакт</p>
             <h2 class="big" data-i18n="contact.title">Дојди или јави се.</h2>
             <p class="sec-sub" data-i18n="contact.text">Гурман Бургер е во центарот на Скопје. Јавете се за нарачка или прашање.</p>
           </div>

@@ -85,6 +85,30 @@
     }
   }
 
+  /* ---------- home: numbered pick cards 01–04 ---------- */
+  function renderPicks() {
+    const grid = $('#picks-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    PICKS.forEach((p) => {
+      const info = L(p);
+      const card = document.createElement('article');
+      card.className = 'pick-card' + (p.variant ? ' ' + p.variant : '');
+      card.innerHTML = `
+        <span class="ghost-no" aria-hidden="true">${p.no}</span>
+        <div class="pick-photo"><img src="${p.img}" alt="${info.name}" width="1024" height="577" loading="lazy" /></div>
+        <div class="pick-body">
+          <h3>${info.name}</h3>
+          <p>${info.desc}</p>
+          <div class="pick-foot">
+            <span class="pick-price">${p.price} ${t('common.den')}<small>+</small></span>
+            <a class="pick-plus" href="#meni" aria-label="${info.name}">+</a>
+          </div>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+
   /* ---------- menu board ---------- */
   const menuState = { cat: 'all', q: '', sort: 'default' };
 
@@ -320,6 +344,7 @@
   function refresh() {
     applyStaticTranslations();
     renderMarquee();
+    renderPicks();
     renderMenuBoard();
     renderFaq();
     const input = $('#menuSearch');
