@@ -257,6 +257,20 @@ header#siteHeader.scrolled {
   text-decoration: none;
   flex-shrink: 0;
 }
+.brand-tile {
+  display: inline-grid;
+  place-items: center;
+  background: #fff9e9;
+  border-radius: 10px;
+  padding: 5px;
+  flex: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+.brand-tile img {
+  display: block;
+  width: 40px;
+  height: auto;
+}
 .brand > svg {
   width: 40px;
   height: 40px;
