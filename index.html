@@ -4,13 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#070201" />
+    <meta name="theme-color" content="#100e0c" />
     <title>Гурман Бургер — бургери, тост и помфрит, Скопје</title>
     <meta name="title-en" content="Gurman Burger — burgers, toast and fries, Skopje" />
     <meta
       name="description"
       content="Гурман Бургер на Московска 15г, Скопје. Гурман Бургер 300 ден., тост, хот дог, помфрит и пијалаци. Тел. 076 355 403."
-    /><script type="application/ld+json">
+    />
+    <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FastFoodRestaurant",
@@ -271,6 +272,8 @@
 }
   </script>
     <link rel="icon" href="assets/brand/favicon.png" type="image/png" />
+    <link rel="preload" href="assets/fonts/Oswald-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
     <link rel="stylesheet" href="assets/styles.css" />
     <script>
       (function () {
@@ -288,235 +291,149 @@
     </script>
   </head>
   <body>
-    <a class="skip" href="#main" data-i18n="skip">Прескокни до менито</a>
-    <div id="progress" aria-hidden="true"></div>
-    <div class="grain" aria-hidden="true"></div>
-
+    <a class="skip" href="#meni" data-i18n="skip">Прескокни до менито</a>
     <header id="siteHeader">
-      <div class="topbar">
-        <a class="brand" href="#pocetna" aria-label="Гурман Бургер">
-          <span class="brand-tile"><img src="assets/brand/logo-mark.png" alt="" width="40" height="34" /></span>
-          <span>
-            <b>ГУРМАН<i>·</i>БУРГЕР</b>
-            <small data-i18n="brand.sub">Скопје · ноќна кујна</small>
-          </span>
+      <div class="wrap topbar">
+        <a class="brand" href="#pocetna" data-i18n-aria-label="brand" aria-label="Гурман Бургер">
+          <span class="brand-tile"><img src="assets/brand/logo-mark.png" alt="" width="492" height="419" /></span>
+          <span class="wordmark"><b data-i18n="brand.first">Гурман</b> <b data-i18n="brand.last">Бургер</b></span>
         </a>
-        <div class="top-acts">
-          <a class="btn btn-fire top-cta" href="tel:+38976355403" data-phone data-i18n="callTop">Повикај 076 355 403</a>
-          <a class="icon-btn" data-facebook href="#" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="a11y.facebook" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8.2v3h2.3v7h3z" /></svg>
-          </a>
-          <div class="lang-toggle" role="group" data-i18n-aria-label="a11y.lang" aria-label="Јазик">
-            <button type="button" data-lang="mk" aria-pressed="true">МК</button>
-            <button type="button" data-lang="en" aria-pressed="false">EN</button>
-          </div>
-          <button class="icon-btn" type="button" data-theme-toggle data-i18n-aria-label="a11y.theme" aria-label="Тема">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
-          </button>
-          <button class="icon-btn nav-burger" type="button" aria-expanded="false" data-i18n-aria-label="nav.open" aria-label="Мени">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-          </button>
-        </div>
-      </div>
-      <div class="wire-row">
-        <nav class="tickets" aria-label="Navigation">
-          <a class="ticket" href="#meni" data-spy="meni" data-i18n="nav.menu">Мени</a>
-          <a class="ticket" href="#za-nas" data-spy="za-nas" data-i18n="nav.about">За нас</a>
-          <a class="ticket" href="#pomosh" data-spy="pomosh" data-i18n="nav.help">Помош</a>
-          <a class="ticket" href="#kontakt" data-spy="kontakt" data-i18n="nav.visit">Контакт</a>
-          <a class="ticket ghost-t" data-facebook href="#" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+        <nav class="tickets" id="mobileMenu" aria-label="Главна навигација" data-i18n-aria-label="nav.label">
+          <a href="#pocetna" data-i18n="nav.home" aria-current="location">Почетна</a>
+          <a href="#meni" data-i18n="nav.menu">Мени</a>
+          <a href="#za-nas" data-i18n="nav.about">За нас</a>
+          <a href="#pomosh" data-i18n="nav.help">Прашања</a>
+          <a href="#kontakt" data-i18n="nav.visit">Контакт</a>
+          <a class="mobile-call" href="tel:+38976355403"><svg class="icon icon-phone" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg> 076 355 403</a>
         </nav>
+        <div class="top-acts">
+          <div class="lang-toggle" role="group" data-i18n-aria-label="a11y.lang" aria-label="Јазик">
+            <button type="button" lang="mk" aria-label="Македонски" data-lang="mk" aria-pressed="true">МК</button>
+            <button type="button" lang="en" aria-label="English" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" data-i18n-aria-label="a11y.theme" aria-label="Светла тема"><svg class="icon icon-sun" aria-hidden="true"><use href="assets/icons.svg#sun"/></svg><svg class="icon icon-moon" aria-hidden="true"><use href="assets/icons.svg#moon"/></svg></button>
+          <a class="btn primary top-cta" href="tel:+38976355403" data-i18n-aria-label="a11y.call" aria-label="Јави се на 076 355 403"><svg class="icon icon-phone" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg><span>076 355 403</span></a>
+          <button class="icon-btn nav-burger" type="button" aria-expanded="false" aria-controls="mobileMenu" data-i18n-aria-label="nav.open" aria-label="Отвори навигација"><svg class="icon icon-nav" aria-hidden="true"><use href="assets/icons.svg#nav"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
+        </div>
       </div>
     </header>
 
-    <div id="mobileMenu">
-      <a href="#meni"><span data-i18n="nav.menu">Мени</span> <i>01</i></a>
-      <a href="#za-nas"><span data-i18n="nav.about">За нас</span> <i>02</i></a>
-      <a href="#pomosh"><span data-i18n="nav.help">Помош</span> <i>03</i></a>
-      <a href="#kontakt"><span data-i18n="nav.visit">Контакт</span> <i>04</i></a>
-      <a class="btn btn-fire" href="tel:+38976355403" data-phone data-i18n="callTop" style="margin-top:14px">Повикај 076 355 403</a>
-    </div>
-
     <main id="main">
-      <!-- ============ HERO ============ -->
-      <section class="hero" id="pocetna">
-        <div class="grate" aria-hidden="true"></div>
+      <section class="hero" id="pocetna" aria-labelledby="heroTitle">
         <div class="wrap hero-grid">
-          <div>
-            <p class="kicker rv" data-i18n="hero.kicker">Ноќна кујна · Скопје · Железна решета</p>
-            <h1 class="mega rv" style="--d: 0.06s">
-              <span data-i18n="hero.title1">Горечно од</span><br /><span class="fire" data-i18n="hero.titleAccent">ќошето.</span>
+          <div class="hero-copy">
+            <p class="kicker"><svg class="icon icon-flame" aria-hidden="true"><use href="assets/icons.svg#flame"/></svg><span data-i18n="hero.kicker">Свежо од скара</span></p>
+            <h1 id="heroTitle" class="mega">
+              <span data-i18n="brand.first">Гурман</span>
+              <span class="accent" data-i18n="brand.last">Бургер</span>
+              <svg class="sparks" viewBox="0 0 77 71" aria-hidden="true">
+                <path d="M6 45C8 21 17 0 22 4s-8 35-13 41zm15 8C27 42 59 11 64 19s-32 32-43 34zm7 12c6-4 43-14 45-7 2 6-32 8-45 7Z"/>
+              </svg>
             </h1>
-            <p class="hero-sub rv" style="--d: 0.14s" data-i18n="hero.sub">Гурманска плескавица, златен помфрит и свежо бургер лепче — сè на едно место, на Московска 15г.</p>
-            <div class="hero-ctas rv" style="--d: 0.22s">
-              <a class="btn btn-fire" href="#meni" data-i18n="hero.ctaMenu">Види го менито</a>
-              <a class="btn btn-paper" href="tel:+38976355403" data-phone data-i18n="hero.ctaCall">Повикај 076 355 403</a>
-            </div>
-            <div class="hero-facts rv" style="--d: 0.3s">
-              <div class="hfact"><b data-i18n="hero.f1v">09–21ч</b><span data-i18n="hero.f1l">секој ден</span></div>
-              <div class="hfact"><b data-i18n="hero.f2v">20</b><span data-i18n="hero.f2l">ставки во менито</span></div>
-              <div class="hfact"><b data-i18n="hero.f3v">15г</b><span data-i18n="hero.f3l">Московска, Скопје</span></div>
-              <div class="hfact"><b><span data-i18n="hero.f4v">076 355</span> <span class="accent-num" data-i18n="hero.f4u">403</span></b><span data-i18n="hero.f4l">повикај</span></div>
+            <p class="hero-sub" data-i18n="hero.sub">Сочна гурманска плескавица, златен помфрит и свежо лепче. Сè во еден бургер.</p>
+            <div class="hero-ctas">
+              <a class="btn primary" href="#meni"><svg class="icon icon-cutlery" aria-hidden="true"><use href="assets/icons.svg#cutlery"/></svg><span data-i18n="hero.ctaMenu">Види мени</span></a>
+              <a class="btn outline" href="tel:+38976355403"><svg class="icon icon-phone" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg><span data-i18n="hero.ctaCall">Нарачај</span></a>
             </div>
           </div>
-          <div class="stage rv" style="--d: 0.16s">
-            <div class="stage-glow" aria-hidden="true"></div>
-            <img id="heroPhoto" src="assets/images/hero-gurman-burger.jpg" alt="Гурман Бургер — плескавица, помфрит и бургер лепче" width="1400" height="788" fetchpriority="high" />
-            <svg class="sticker" viewBox="0 0 132 132" aria-hidden="true">
-              <defs><path id="stC" d="M66 12a54 54 0 1 1 0 108 54 54 0 1 1 0-108" /></defs>
-              <circle class="core" cx="66" cy="66" r="30" />
-              <text><textPath href="#stC">ГУРМАН БУРГЕР • СКОПЈЕ • ПРАВО ОД СКАРА • </textPath></text>
-              <text x="66" y="62" text-anchor="middle" font-family="Oswald, sans-serif" font-size="16" font-weight="700" fill="#ece0d2">300</text>
-              <text x="66" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="1" fill="#ece0d2">ДЕН.</text>
-            </svg>
-            <span class="price-flag"><span data-i18n="hero.flag">300 ден.</span><small data-i18n="hero.flagSub">Гурман Бургер</small></span>
-          </div>
-        </div>
-        <div class="scroll-cue" data-i18n="hero.scroll">Скролај</div>
-      </section>
-
-      <div class="marquee" aria-hidden="true"><div class="mq-track" data-marquee="big"></div></div>
-      <div class="marquee marquee-sub" aria-hidden="true"><div class="mq-track" data-marquee="sub"></div></div>
-
-      <!-- ============ MENU ============ -->
-      <section id="meni">
-        <div class="wrap">
-          <div class="sec-head rv">
-            <p class="sec-no" data-i18n="menu.no">01 · Мени</p>
-            <h2 class="big" data-i18n="menu.title">Целата табла.</h2>
-            <p class="sec-sub" data-i18n="menu.text">Сè што излегува од скара и фритеза — реални цени во денари. Пребарај, филтрирај, подреди.</p>
-          </div>
-          <div class="board-tools rv">
-            <div class="board-search">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.8-3.8" /></svg>
-              <input id="menuSearch" type="search" data-i18n-placeholder="menu.search" placeholder="Пребарај: бургер, тост, помфрит…" autocomplete="off" />
+          <div class="stage">
+            <img id="heroPhoto" src="assets/images/gurman-grill.webp"
+              srcset="assets/images/gurman-grill-small.webp 768w, assets/images/gurman-grill.webp 1536w"
+              data-day="assets/images/gurman-day-small.webp 768w, assets/images/gurman-day.webp 1536w"
+              sizes="(max-width: 719px) 112vw, (max-width: 1660px) 69vw, 1150px"
+              alt="Гурман Бургер со плескавица, зелена салата и помфрит" data-i18n-alt="hero.alt"
+              width="1536" height="1024" fetchpriority="high" />
+            <div class="price-stamp">
+              <svg viewBox="0 0 144 144" aria-hidden="true">
+                <path fill="currentColor" d="M144.0,72.0 136.4,80.5 141.5,90.6 132.1,96.9 134.4,108.0 123.6,111.6 122.9,122.9 111.6,123.6 108.0,134.4 96.9,132.1 90.6,141.5 80.5,136.4 72.0,144.0 63.5,136.4 53.4,141.5 47.1,132.1 36.0,134.4 32.4,123.6 21.1,122.9 20.4,111.6 9.6,108.0 11.9,96.9 2.5,90.6 7.6,80.5 0.0,72.0 7.6,63.5 2.5,53.4 11.9,47.1 9.6,36.0 20.4,32.4 21.1,21.1 32.4,20.4 36.0,9.6 47.1,11.9 53.4,2.5 63.5,7.6 72.0,0.0 80.5,7.6 90.6,2.5 96.9,11.9 108.0,9.6 111.6,20.4 122.9,21.1 123.6,32.4 134.4,36.0 132.1,47.1 141.5,53.4 136.4,63.5Z"/>
+                <circle cx="72" cy="72" r="59" stroke="#fff3d9" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+              </svg>
+              <b id="heroPrice">300</b> <span data-i18n="common.den">ден.</span>
             </div>
-            <select id="sortSel" data-i18n-aria-label="menu.sortLabel" aria-label="Подреди">
-              <option value="default" data-i18n="menu.sortDefault">Препорачано</option>
-              <option value="price-asc" data-i18n="menu.sortPriceAsc">Цена · растечки</option>
-              <option value="price-desc" data-i18n="menu.sortPriceDesc">Цена · опаѓачки</option>
-              <option value="name" data-i18n="menu.sortName">Име · А–Ш</option>
-            </select>
           </div>
-          <div class="cat-row rv" id="catRow" role="group" aria-label="Категории"></div>
-          <div class="menu-meta rv">
-            <span id="menuCount">—</span>
-            <button type="button" id="resetFilters" data-i18n="menu.reset" hidden>Исчисти филтри ✕</button>
-          </div>
-          <div class="board rv" id="menuGrid" aria-live="polite"></div>
-          <p class="photo-credit" data-i18n="photo.credit">Фотографиите се од официјалното Wolt/Facebook огласување на Гурман Бургер. Мени и цени се преземени од нивната Facebook страница, проверени на 17.12.2026.</p>
-          <div class="order-strip rv">
-            <div>
-              <h3 data-i18n="order.title">Рачна нарачка?</h3>
-              <p data-i18n="order.text">Најбрзо е со еден повик — 076 355 403.</p>
-            </div>
-            <a class="btn btn-paper" href="tel:+38976355403" data-phone data-i18n="order.cta">Повикај 076 355 403</a>
+          <div class="hero-facts">
+            <a href="#kontakt"><svg class="icon icon-pin" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg><span data-i18n="hero.address">Московска 15г, Скопје</span></a>
+            <span><svg class="icon icon-clock" aria-hidden="true"><use href="assets/icons.svg#clock"/></svg><span data-i18n="hero.hours">Секој ден 09:00–21:00</span></span>
           </div>
         </div>
       </section>
 
-
-      <!-- ============ PICKS ============ -->
-      <section id="izборот" aria-label="Избор">
-        <div class="wrap">
-          <div class="sec-head rv">
-            <p class="sec-no" data-i18n="picks.no">02 · Изборот</p>
-            <h2 class="big" data-i18n="picks.title">Избери го своето.</h2>
-            <p class="sec-sub" data-i18n="picks.text">Четири омилени — со вистински фотографии и цени.</p>
-          </div>
-          <div class="pick-grid" id="picks-grid"></div>
-          <p class="photo-credit" data-i18n="photo.credit">Фотографиите се од официјалното Wolt/Facebook огласување на Гурман Бургер. Мени и цени се преземени од нивната Facebook страница, проверени на 17.12.2026.</p>
+      <section id="meni" tabindex="-1" aria-labelledby="menuTitle">
+        <div class="menu-band">
+          <div id="catRow" class="wrap cat-row" role="group" data-i18n-aria-label="menu.categories" aria-label="Категории на менито"></div>
         </div>
-      </section>
-
-      <!-- ============ ABOUT ============ -->
-      <section id="za-nas">
-        <div class="wrap">
-          <div class="sec-head rv">
-            <p class="sec-no" data-i18n="about.no">03 · Куќата</p>
-            <h2 class="big" data-i18n="about.title">Именуван по куќата.</h2>
-          </div>
-          <div class="about-grid">
-            <div class="emblem-card rv">
-              <img src="assets/images/burger-chicken.jpg" alt="Гурман Бургер — цела порција" width="1024" height="577" loading="lazy" />
-              <p class="serifq" data-i18n="about.quote">„Најдобриот Бургер во Скопје“</p>
-              <div class="hours">
-                <div><span data-i18n="about.hoursLabel">Работно време</span><b data-i18n="contact.hoursV">09:00–21:00 секој ден</b></div>
-                <div><span data-i18n="contact.location">Локација</span><b data-i18n="contact.addressV">Московска 15г, Скопје 1000</b></div>
-              </div>
-            </div>
-            <div class="story">
-              <p class="pull rv" data-i18n="about.pull">Плескавицата се меси, се пече на скара, се служи во свежо лепче.</p>
-              <p class="rv" style="--d: 0.06s" data-i18n="about.p1">Гурман Бургер е мало место во центарот на Скопје, на Московска 15г. Плескавицата се меси во кујната, се пече на скара и се става во свежо бургер лепче.</p>
-              <p class="rv" style="--d: 0.12s" data-i18n="about.p2">Мениото е кратко: пет сендвича, четири тоста, два хот дога, помфрит и ладни пијалаци. Сè се готви по нарачка, секој ден од 09 до 21 часот.</p>
-              <p class="rv" style="--d: 0.18s" data-i18n="about.p3">Фотографиите и цените се од официјалното Wolt/Facebook огласување, проверени на 17.12.2026.</p>
-              <div class="cta-row rv" style="--d: 0.24s">
-                <a class="btn btn-paper" data-facebook href="#" target="_blank" rel="noopener noreferrer" data-i18n="about.ctaFb">Следи нè на Facebook</a>
-                <a class="btn btn-ghost" href="tel:+38976355403" data-phone data-i18n="hero.ctaCall">Повикај 076 355 403</a>
-              </div>
+        <div class="wrap menu-content">
+          <div class="menu-heading">
+            <h2 id="menuTitle" data-i18n="menu.title">Нашето мени</h2>
+            <div class="board-tools">
+              <label class="board-search">
+                <svg class="icon icon-search" aria-hidden="true"><use href="assets/icons.svg#search"/></svg>
+                <input type="search" id="menuSearch" data-i18n-placeholder="menu.search" placeholder="Пребарај во менито" data-i18n-aria-label="menu.search" aria-label="Пребарај во менито" autocomplete="off" />
+              </label>
+              <label class="board-sort">
+                <select id="sortSel" data-i18n-aria-label="menu.sortLabel" aria-label="Подреди го менито">
+                  <option value="default" data-i18n="menu.sortDefault">Препорачано</option>
+                  <option value="price-asc" data-i18n="menu.sortPriceAsc">Прво најевтини</option>
+                  <option value="price-desc" data-i18n="menu.sortPriceDesc">Прво најскапи</option>
+                  <option value="name" data-i18n="menu.sortName">Име од А до Ш</option>
+                </select>
+                <svg class="icon icon-down" aria-hidden="true"><use href="assets/icons.svg#down"/></svg>
+              </label>
             </div>
           </div>
+          <div class="menu-meta">
+            <span id="menuCount" role="status" aria-atomic="true"></span>
+            <button type="button" id="resetFilters" hidden><svg class="icon icon-close" aria-hidden="true"><use href="assets/icons.svg#close"/></svg><span data-i18n="menu.reset">Исчисти филтри</span></button>
+          </div>
+          <div id="menuGrid"></div>
+          <noscript>
+            <p>За целото мени и нарачки јавете се на <a href="tel:+38976355403">076 355 403</a>.</p>
+          </noscript>
+          <p class="photo-credit" data-i18n="photo.credit">Мени, цени и фотографии од Facebook и Wolt · Проверено на 17.12.2026</p>
+          <div class="order-strip">
+            <h3 data-i18n="menu.call">Нарачај по телефон</h3>
+            <a class="btn primary" href="tel:+38976355403"><svg class="icon icon-phone" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg> 076 355 403</a>
+          </div>
         </div>
       </section>
 
-      <!-- ============ FAQ ============ -->
-      <section id="pomosh">
-        <div class="wrap">
-          <div class="sec-head rv">
-            <p class="sec-no" data-i18n="faq.no">04 · Помош</p>
-            <h2 class="big" data-i18n="faq.title">Прашања од шетачи.</h2>
-            <p class="sec-sub" data-i18n="faq.text">Брзи одговори за менито, цените и локацијата — 11 кратки одговори.</p>
+      <section class="block" id="za-nas" aria-labelledby="aboutTitle">
+        <div class="wrap about-grid">
+          <img src="assets/images/burger-chicken.jpg" width="1024" height="577" alt="Пилешки стек во лепче со помфрит и свежа салата" data-i18n-alt="about.alt" loading="lazy" />
+          <div>
+            <p class="kicker"><svg class="icon icon-flame" aria-hidden="true"><use href="assets/icons.svg#flame"/></svg><span data-i18n="nav.about">За нас</span></p>
+            <h2 id="aboutTitle" data-i18n="about.title">На Московска 15г</h2>
+            <p data-i18n="about.p1"></p>
+            <p data-i18n="about.p2"></p>
+            <a class="btn outline" data-facebook href="https://www.facebook.com/p/%D0%93%D1%83%D1%80%D0%BC%D0%B0%D0%BD-%D0%91%D1%83%D1%80%D0%B3%D0%B5%D1%80-100087244670672/" target="_blank" rel="noopener noreferrer"><svg class="icon icon-facebook" aria-hidden="true"><use href="assets/icons.svg#facebook"/></svg><span data-i18n="about.ctaFb">Следи нè на Facebook</span></a>
           </div>
-          <div class="faq-list" id="faqList"></div>
         </div>
       </section>
 
-      <!-- ============ CONTACT ============ -->
-      <section id="kontakt">
+      <section class="block" id="pomosh" aria-labelledby="faqTitle">
+        <div class="wrap faq-grid">
+          <h2 id="faqTitle" data-i18n="faq.title">Чести прашања</h2>
+          <div id="faqList"></div>
+        </div>
+      </section>
+
+      <section class="block" id="kontakt" aria-labelledby="contactTitle">
         <div class="wrap">
-          <div class="sec-head rv">
-            <p class="sec-no" data-i18n="contact.no">05 · Контакт</p>
-            <h2 class="big" data-i18n="contact.title">Дојди или јави се.</h2>
-            <p class="sec-sub" data-i18n="contact.text">Гурман Бургер е во центарот на Скопје. Јавете се за нарачка или прашање.</p>
-          </div>
+          <p class="kicker"><svg class="icon icon-flame" aria-hidden="true"><use href="assets/icons.svg#flame"/></svg><span data-i18n="nav.visit">Контакт</span></p>
+          <h2 id="contactTitle" data-i18n="contact.title">Дојди или јави се</h2>
           <div class="contact-grid">
-            <div class="c-card rv">
-              <h3>Гурман Бургер · Скопје</h3>
-              <div class="c-row">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
-                <div>
-                  <b data-i18n="contact.location">Локација</b>
-                  <span data-i18n="contact.addressV">Московска 15г, Скопје 1000</span>
-                </div>
-              </div>
-              <div class="c-row">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
-                <div>
-                  <b>Facebook / Messenger</b>
-                  <a data-messenger href="#" target="_blank" rel="noopener noreferrer" data-i18n="contact.fbLink">Пиши ни директно</a>
-                </div>
-              </div>
-              <div class="c-row">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>
-                <div>
-                  <b data-i18n="contact.hours">Работно време</b>
-                  <span data-i18n="contact.hoursV">09:00–21:00 секој ден</span>
-                </div>
-              </div>
-              <div class="c-actions">
-                <a class="btn btn-ghost" href="#" data-directions data-i18n="contact.directions">Насоки</a>
-                <a class="btn btn-ghost" data-facebook href="#" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
-              </div>
+            <div>
+              <h3><svg class="icon icon-phone" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg><span data-i18n="contact.orderTitle">Нарачки по телефон</span></h3>
+              <a href="tel:+38976355403" class="big-phone">076 355 403</a>
             </div>
-            <div class="c-card rv" style="--d: 0.08s">
-              <h3 data-i18n="contact.orderTitle">Нарачај по телефон</h3>
-              <p class="sec-sub" style="margin-top: 0" data-i18n="contact.orderText">Еден повик е најбрзиот начин да нарачате.</p>
-              <a class="big-phone" href="tel:+38976355403" data-phone>076 355 403</a>
-              <div class="c-actions">
-                <a class="btn btn-fire" href="tel:+38976355403" data-phone data-i18n="contact.phone">Повикај</a>
-                <a class="btn btn-ghost" data-messenger href="#" target="_blank" rel="noopener noreferrer">Messenger ↗</a>
-              </div>
-              <p class="step-note" data-i18n="footer.source">Мени и цени: Facebook/Wolt · проверено 17.12.2026</p>
+            <div>
+              <h3><svg class="icon icon-pin" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg><span data-i18n="contact.location">Локација</span></h3>
+              <p data-i18n="contact.addressV">Московска 15г, 1000 Скопје</p>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Московска+15г%2C+Скопје" target="_blank" rel="noopener noreferrer" data-i18n="contact.directions">Отвори во Google Maps</a>
+            </div>
+            <div>
+              <h3><svg class="icon icon-clock" aria-hidden="true"><use href="assets/icons.svg#clock"/></svg><span data-i18n="contact.hours">Работно време</span></h3>
+              <p data-i18n="contact.hoursV">Секој ден од 09:00 до 21:00</p>
             </div>
           </div>
         </div>
@@ -524,49 +441,25 @@
     </main>
 
     <footer>
-      <div class="foot-word" aria-hidden="true">ГУРМАН</div>
-      <div class="wrap">
-        <div class="foot-grid">
-          <div class="foot-brand">
-            <span class="brand"><b style="font-family: var(--font-display); font-size: 28px; letter-spacing: 2px">ГУРМАН<i style="font-style: normal; color: var(--amber)">·</i>БУРГЕР</b></span>
-            <p data-i18n="footer.tagline">Рачно правени плескавици, помфрит и бургер лепче — 300 ден.</p>
-            <div class="socials">
-              <a data-facebook href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
-              </a>
-              <a data-messenger href="#" target="_blank" rel="noopener noreferrer" aria-label="Messenger">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.6 0-3-.4-4.3-1L3 20l1-5.2A8.5 8.5 0 1 1 21 11.5Z" /><path d="m8.5 12.5 2.5-3 2.5 2 2.5-3" /></svg>
-              </a>
-            </div>
-          </div>
-          <div class="foot-col">
-            <h4 data-i18n="footer.menu">Мени</h4>
-            <ul>
-              <li><a href="#meni" data-i18n="nav.menu">Мени</a></li>
-              <li><a href="#za-nas" data-i18n="nav.about">За нас</a></li>
-              <li><a href="#pomosh" data-i18n="nav.help">Помош</a></li>
-              <li><a href="#kontakt" data-i18n="nav.visit">Контакт</a></li>
-            </ul>
-          </div>
-          <div class="foot-col">
-            <h4 data-i18n="footer.contact">Контакт</h4>
-            <ul>
-              <li><span data-i18n="contact.addressV">Московска 15г, Скопје 1000</span></li>
-              <li><a href="tel:+38976355403" data-phone>076 355 403</a></li>
-              <li><a data-facebook href="#" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-              <li><span data-i18n="contact.hoursV">09:00–21:00 секој ден</span></li>
-            </ul>
-          </div>
+      <div class="wrap foot-grid">
+        <span data-i18n="footer.rights">© 2026 Гурман Бургер, Скопје</span>
+        <div class="socials">
+          <a href="https://www.facebook.com/p/%D0%93%D1%83%D1%80%D0%BC%D0%B0%D0%BD-%D0%91%D1%83%D1%80%D0%B3%D0%B5%D1%80-100087244670672/" target="_blank" rel="noopener noreferrer"><svg class="icon icon-facebook" aria-hidden="true"><use href="assets/icons.svg#facebook"/></svg> Facebook</a>
+          <a href="https://m.me/100087244670672" target="_blank" rel="noopener noreferrer"><svg class="icon icon-messenger" aria-hidden="true"><use href="assets/icons.svg#messenger"/></svg> Messenger</a>
         </div>
-        <div class="foot-bottom">
-          <span data-i18n="footer.rights">© 2026 Гурман Бургер, Скопје</span>
-          <span data-i18n="footer.source">Мени и цени: Facebook/Wolt · проверено 17.12.2026</span>
-        </div>
+        <a class="icon-btn" id="toTop" href="#pocetna" data-i18n-aria-label="nav.up" aria-label="Врати се на почеток"><svg class="icon icon-up" aria-hidden="true"><use href="assets/icons.svg#up"/></svg></a>
       </div>
     </footer>
-
-    <button id="toTop" type="button" aria-label="Нагоре">↑</button>
-
+    <dialog id="itemDetails" aria-labelledby="dishName" aria-describedby="dishDescription">
+      <button class="icon-btn" type="button" data-close data-i18n-aria-label="menu.close" aria-label="Затвори детали" autofocus><svg class="icon icon-close" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
+      <div id="dishPhoto"></div>
+      <div class="dish-info">
+        <h2 id="dishName"></h2>
+        <p id="dishDescription"></p>
+        <b id="dishPrice"></b>
+        <a href="tel:+38976355403" class="btn primary"><svg class="icon icon-phone" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg><span data-i18n="menu.call">Нарачај по телефон</span></a>
+      </div>
+    </dialog>
     <script src="assets/data.js"></script>
     <script src="assets/app.js"></script>
   </body>

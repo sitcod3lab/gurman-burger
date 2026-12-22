@@ -1,0 +1,9 @@
+.git
+.git/**
+.gitignore
+.wrangler/**
+node_modules/**
+docs/**
+tests/**
+worker.js
+wrangler.jsonc

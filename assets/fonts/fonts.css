@@ -1,182 +1,44 @@
+/* Each subset is a variable font. Explicit ranges keep the Latin face
+   from taking precedence over Macedonian glyphs at the same weight. */
 @font-face {
   font-family: 'Oswald';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('./Oswald-cyrillic-400.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Oswald';
-  font-style: normal;
-  font-weight: 400;
+  font-weight: 400 700;
   font-display: swap;
   src: url('./Oswald-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: 'Oswald';
-  font-style: normal;
-  font-weight: 500;
+  font-weight: 400 700;
   font-display: swap;
-  src: url('./Oswald-cyrillic-500.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Oswald';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('./Oswald-latin-500.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Oswald';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('./Oswald-cyrillic-600.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Oswald';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('./Oswald-latin-600.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Oswald';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('./Oswald-cyrillic-700.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Oswald';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('./Oswald-latin-700.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('./JetBrainsMono-cyrillic-400.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('./JetBrainsMono-latin-400.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('./JetBrainsMono-cyrillic-500.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('./JetBrainsMono-latin-500.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('./JetBrainsMono-cyrillic-600.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('./JetBrainsMono-latin-600.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('./JetBrainsMono-cyrillic-700.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('./JetBrainsMono-latin-700.woff2') format('woff2');
+  src: url('./Oswald-cyrillic-400.woff2') format('woff2');
+  unicode-range: U+0400-052F, U+2116;
 }
 @font-face {
   font-family: 'Manrope';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('./Manrope-cyrillic-400.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Manrope';
-  font-style: normal;
-  font-weight: 400;
+  font-weight: 400 800;
   font-display: swap;
   src: url('./Manrope-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: 'Manrope';
-  font-style: normal;
-  font-weight: 500;
+  font-weight: 400 800;
   font-display: swap;
-  src: url('./Manrope-cyrillic-500.woff2') format('woff2');
+  src: url('./Manrope-cyrillic-400.woff2') format('woff2');
+  unicode-range: U+0400-052F, U+2116;
 }
 @font-face {
-  font-family: 'Manrope';
-  font-style: normal;
-  font-weight: 500;
+  font-family: 'JetBrains Mono';
+  font-weight: 400 700;
   font-display: swap;
-  src: url('./Manrope-latin-500.woff2') format('woff2');
+  src: url('./JetBrainsMono-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Manrope';
-  font-style: normal;
-  font-weight: 600;
+  font-family: 'JetBrains Mono';
+  font-weight: 400 700;
   font-display: swap;
-  src: url('./Manrope-cyrillic-600.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Manrope';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('./Manrope-latin-600.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Manrope';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('./Manrope-cyrillic-700.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Manrope';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('./Manrope-latin-700.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Manrope';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url('./Manrope-cyrillic-800.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Manrope';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url('./Manrope-latin-800.woff2') format('woff2');
+  src: url('./JetBrainsMono-cyrillic-400.woff2') format('woff2');
+  unicode-range: U+0400-052F, U+2116;
 }

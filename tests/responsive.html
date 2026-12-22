@@ -1,0 +1,152 @@
+<!doctype html>
+<!-- Serve the repository root over HTTP and open /tests/responsive.html. -->
+<html lang="en">
+<meta charset="utf-8">
+<title>Gurman Burger browser checks</title>
+<style>
+  body { background: #181818; color: #fff; font: 16px/1.4 system-ui; }
+  iframe { display: block; border: none; }
+  pre { white-space: pre-wrap; }
+</style>
+<h1>Menu and viewport checks</h1>
+<pre aria-live="polite"></pre>
+<iframe title="Test page" width="390" height="844"></iframe>
+<script>
+const frame = document.querySelector('iframe');
+const report = document.querySelector('pre');
+const failures = [];
+let checks = 0;
+function log(msg) { report.textContent += msg + '\n'; }
+function check(condition, msg) {
+  ++checks;
+  if (!condition) {
+    failures.push(msg);
+    log('FAIL ' + msg);
+  }
+}
+const widths = [320, 360, 375, 390, 412, 430, 540, 568, 667, 719, 720, 768, 820, 991, 992, 1024, 1184, 1185, 1280, 1366, 1440, 1920];
+const saved = ['gurman-lang', 'gurman-theme'].map(k => [k, localStorage.getItem(k)]);
+const paint = () => new Promise(resolve => requestAnimationFrame(resolve));
+async function run() {
+  const d = frame.contentDocument;
+  const get = selector => d.querySelector(selector);
+  const all = selector => Array.from(d.querySelectorAll(selector));
+  const click = selector => get(selector).click();
+  const box = el => el.getBoundingClientRect();
+  const visible = el => box(el).width > 0;
+  const full = () => all('#menuGrid button').length;
+  const menuButton = get('.nav-burger');
+  const nav = get('#mobileMenu');
+  const firstChip = get('#catRow button');
+  const themeButton = get('[data-theme-toggle]');
+  const search = get('#menuSearch');
+  const sort = get('#sortSel');
+  const details = get('dialog');
+  const fire = (el, type) => el.dispatchEvent(new Event(type, { bubbles: true }));
+  check(full() === 20, '20 selectable items');
+  check(all('#faqList details').length === 11, '11 questions');
+  check(all('#catRow button').length === 6, 'all category controls');
+  for (const light of [false, true]) {
+    if ((themeButton.getAttribute('aria-pressed') === 'true') !== light) themeButton.click();
+    await get('#heroPhoto').decode();
+    check(get('#heroPhoto').currentSrc.includes(light ? 'gurman-day' : 'gurman-grill'), 'correct cover');
+    for (const lang of ['en','mk']) {
+      click('[data-lang=' + lang + ']');
+      check(d.documentElement.lang === lang, 'translated page');
+      await d.fonts.ready;
+      for (const w of widths) {
+        const h = [568, 667].includes(w) ? 320 : (w === 320 ? 568 : 844);
+        frame.width = w;
+        frame.height = h;
+        await paint();
+        const label = w + 'x' + h + ' ' + lang + (light ? ' light' : ' dark');
+        const vw = d.documentElement.clientWidth;
+        check(frame.contentWindow.innerWidth === w, label + ' actual viewport width');
+        check(d.documentElement.scrollWidth <= vw, label + ' horizontal overflow');
+        check(visible(nav) !== visible(menuButton), label + ' one navigation');
+        check(visible(firstChip) && box(firstChip).height >= 44, label + ' touch controls');
+        const targets = all('.brand, .top-acts button, .top-cta, .tickets a, .mega span, .sparks, .hero-ctas a, .hero-facts > *, .cat-chip, .board-tools input, select, .brow, .nm b, .pr, .faq-q, .contact-grid a, footer a');
+        const clipped = targets.filter(el => {
+          const r = box(el);
+          return r.width && (r.left < -1 || r.right > vw + 1 || (el.clientWidth && el.scrollWidth > el.clientWidth + 2));
+        });
+        check(!clipped.length, label + ' clipped ' + clipped.map(el => el.className || el.tagName).join(', '));
+        const badge = box(get('.price-stamp'));
+        const radius = get('.price-stamp').offsetWidth / 2;
+        check(badge.x + badge.width / 2 + radius <= vw, label + ' price badge edge');
+        check(box(get('.brand')).right <= box(get('.top-acts')).left, label + ' header overlap');
+        check(box(get('.hero-ctas a')).bottom <= box(get('.hero-facts')).top, label + ' hero actions overlap');
+        if (visible(menuButton)) {
+          menuButton.click();
+          check(menuButton.getAttribute('aria-expanded') === 'true' && visible(nav), label + ' open nav');
+          check(box(nav).bottom <= h + 1, label + ' nav fits vertically');
+          menuButton.click();
+          check(!visible(nav), label + ' close nav');
+        }
+        click('#menuGrid button');
+        check(details.open && box(details).width <= vw && box(details).height <= h && details.scrollWidth <= details.clientWidth, label + ' item modal');
+        click('[data-close]');
+        check(!details.open, label + ' close dialog');
+      }
+      log('Checked ' + widths.length + ' widths, ' + lang + (light ? ' light' : ' dark'));
+    }
+  }
+  // Stress the header independently of the browser's media query defaults.
+  for (const size of [20, 24]) {
+    d.documentElement.style.fontSize = size + 'px';
+    for (const w of [320, 375, 390]) {
+      frame.width = w;
+      await paint();
+      for (const lang of ['mk', 'en']) {
+        click('[data-lang=' + lang + ']');
+        const right = box(menuButton).right;
+        const label = w + ' at ' + size + 'px ' + lang;
+        check(right <= d.documentElement.clientWidth, label + ' nav extends to ' + right);
+        check(box(get('.brand-tile')).right <= box(get('.top-acts')).left, label + ' logo/actions overlap');
+        check(box(menuButton).width >= 44, label + ' nav button stays touchable');
+        check(d.documentElement.scrollWidth <= d.documentElement.clientWidth, label + ' body width');
+      }
+    }
+  }
+  d.documentElement.style.fontSize = '';
+  click('[data-lang=mk]');
+  frame.width = 390;
+  frame.height = 844;
+  await paint();
+  const counts = [20, 5, 4, 2, 2, 7];
+  all('#catRow button').forEach((el, i) => {
+    el.focus();
+    el.click();
+    check(full() === counts[i] && el.getAttribute('aria-pressed') === 'true', 'category ' + i);
+    check(d.activeElement === el, 'focus preserved in category ' + i);
+  });
+  firstChip.click();
+  search.value = 'crispy burger';
+  fire(search, 'input');
+  check(full() === 1 && get('.nm b').textContent === 'Криспи Бургер', 'cross-language search');
+  click('[data-lang=en]');
+  check(full() === 1 && get('.nm b').textContent === 'Crispy Burger', 'preserved search');
+  search.value = 'never matches';
+  fire(search, 'input');
+  check(!full() && visible(get('.empty-state')), 'empty results');
+  click('#resetFilters');
+  check(full() === 20 && !search.value && d.activeElement === search, 'reset filters');
+  sort.value = 'price-asc';
+  fire(sort, 'change');
+  check(get('.pr').textContent === '60 MKD', 'lowest first');
+  sort.value = 'price-desc';
+  fire(sort, 'change');
+  check(get('.pr').textContent === '300 MKD', 'highest first');
+  click('#faqList summary');
+  click('[data-lang=mk]');
+  check(get('#faqList details').open, 'open FAQ survives translation');
+  click('#faqList summary');
+  check(!get('#faqList details').open, 'close FAQ');
+  log('Done — ' + checks + ' checks, ' + failures.length + ' failures');
+}
+frame.onload = () => run().catch(error => log('ERROR ' + error.stack)).finally(() => {
+  saved.forEach(([k,v]) => v === null ? localStorage.removeItem(k) : localStorage.setItem(k,v));
+});
+frame.src = '../index.html';
+</script>
+</html>
